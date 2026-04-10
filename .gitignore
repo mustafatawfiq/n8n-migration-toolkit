@@ -1,0 +1,46 @@
+# Personal migration data (generated at runtime — never commit)
+migration-state/discovery/**
+!migration-state/discovery/.gitkeep
+!migration-state/discovery/workflows/
+!migration-state/discovery/workflows/.gitkeep
+migration-state/analysis/**
+!migration-state/analysis/.gitkeep
+migration-state/benchmarks/**
+!migration-state/benchmarks/.gitkeep
+migration-state/notes/**
+!migration-state/notes/.gitkeep
+migration-state/manifest.json
+migration-state/integration-registry.json
+migration-state/learned-nodes.json
+
+# Generated application (unique per user)
+workspace/src/**
+!workspace/src/.gitkeep
+!workspace/src/routers/
+!workspace/src/routers/.gitkeep
+!workspace/src/services/
+!workspace/src/services/.gitkeep
+!workspace/src/models/
+!workspace/src/models/.gitkeep
+workspace/tests/**
+!workspace/tests/.gitkeep
+workspace/config/.env
+workspace/config/**
+!workspace/config/.gitkeep
+workspace/scripts/**
+!workspace/scripts/.gitkeep
+workspace/docs/**
+!workspace/docs/.gitkeep
+workspace/Dockerfile
+workspace/docker-compose.yml
+workspace/nginx.conf
+workspace/requirements.txt
+
+# System
+*.pyc
+__pycache__/
+.venv/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

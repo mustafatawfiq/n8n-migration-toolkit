@@ -1,0 +1,65 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(**)",
+      "Edit(workspace/**)",
+      "Edit(migration-state/**)",
+      "Edit(workspace/docs/**)",
+      "Edit(.claude/skills/**)",
+      "Edit(.claude/commands/**)",
+      "Edit(.claude/skills/translating-workflows/references/**)",
+      "Bash(python *)",
+      "Bash(pytest *)",
+      "Bash(pip install *)",
+      "Bash(pip freeze *)",
+      "Bash(docker compose *)",
+      "Bash(docker build *)",
+      "Bash(docker stats *)",
+      "Bash(curl -s *)",
+      "Bash(curl -X GET *)",
+      "Bash(jq *)",
+      "Bash(cat *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(wc *)",
+      "Bash(ls *)",
+      "Bash(tree *)",
+      "Bash(mkdir *)",
+      "Bash(echo *)",
+      "Bash(cp *)",
+      "Bash(find *)",
+      "Bash(git *)"
+    ],
+    "deny": [
+      "Edit(CLAUDE.md)",
+      "Edit(.claude/settings.json)",
+      "Edit(.claude/hooks/**)",
+      "Bash(rm -rf *)",
+      "Bash(rm -r *)",
+      "Bash(*DROP *)",
+      "Bash(*TRUNCATE *)",
+      "Bash(*DELETE FROM *)",
+      "Bash(*shutdown*)",
+      "Bash(*reboot*)",
+      "Bash(*systemctl stop*)",
+      "Bash(*systemctl restart*)",
+      "Bash(*docker stop*)",
+      "Bash(*docker rm *)",
+      "Bash(*docker restart*)",
+      "Bash(*n8n *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/pre-bash-safety.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

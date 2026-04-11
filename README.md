@@ -30,11 +30,12 @@ PostgreSQL backend, here's what changed:
 | Docker image size | 1.95 GB | 284 MB | **6.9× smaller** |
 | Webhook ack latency | 430 ms median | **<100 ms** | async via FastAPI BackgroundTasks |
 | Lifetime CPU (5 weeks) | 1.79% of 1 vCPU | comparable | structurally identical for LLM-bound work |
-| Smallest fitting droplet | $18/mo (2 GB) | **$6/mo (1 GB)** | $144/year savings |
+| Smallest fitting droplet | $18/mo (2 GB / 2 vCPUs) | **$6/mo (1 GB)** | $144/year savings |
 
-The memory number is the headline win. n8n carries the editor, the workflow
-engine, the queue runners, and the UI server in every container — none of
-which a pure code deployment needs. That's structural, not configurable.
+The memory number is the headline win. n8n carries the visual editor, the
+workflow engine, execution history storage, credential manager, queue runners,
+and the UI server in every container — none of which a pure code deployment
+needs. That's structural, not configurable.
 
 ### What you get back beyond hardware
 
@@ -196,7 +197,7 @@ Assistant: Welcome to the n8n Migration Toolkit. I'll guide you through
 
 You: https://n8n.example.com / API key abc123 / ssh user@host
 Assistant: Verifying connectivity... ✓
-  I found 4 workflows (2 active), 7 credentials, 14 unique node types,
+  I found 2 workflows (2 active), 7 credentials, 14 unique node types,
   and 250 executions over the last 7 days. The container is on
   Africa/Cairo timezone, lifetime CPU averages 1.8% of one vCPU, and
   the host is a Basic 2 GB / 1 vCPU droplet.
@@ -418,8 +419,8 @@ expensive.
 **Project context (generalized):** A Telegram bot serving **600+ active
 users**, with multiple scheduled jobs (heartbeat every 15 minutes, daily
 feedback, weekly reports), an AI agent integration with tool use, a
-PostgreSQL backend, and a webapp dashboard. Roughly 860 daily executions
-across 4 workflows totaling ~120 nodes.
+PostgreSQL backend, and a webapp dashboard. 100K+ executions per month
+across 2 workflows totaling ~120 nodes.
 
 ### Headline numbers (real measurements)
 
@@ -430,7 +431,7 @@ across 4 workflows totaling ~120 nodes.
 | **Webhook ack latency** | 430 ms median | **<100 ms** | async via BackgroundTasks |
 | **End-to-end chat latency** | 430 ms median | ~430 ms | identical (LLM round-trip dominates) |
 | **Lifetime CPU avg (5 weeks)** | 1.79% of 1 vCPU | comparable | structurally similar |
-| **Smallest fitting droplet** | $18/mo (Basic 2 GB) | **$6/mo (Basic 1 GB)** | $144/year savings |
+| **Smallest fitting droplet** | $18/mo (Basic 2 GB / 2 vCPUs) | **$6/mo (Basic 1 GB)** | $144/year savings |
 
 The webhook ack number is interesting beyond raw cost: n8n is
 synchronous — it holds the TCP connection open until the entire workflow

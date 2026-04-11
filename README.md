@@ -30,7 +30,7 @@ PostgreSQL backend, here's what changed:
 | Docker image size | 1.95 GB | 284 MB | **6.9× smaller** |
 | Webhook ack latency | 430 ms median | **<100 ms** | async via FastAPI BackgroundTasks |
 | Lifetime CPU (5 weeks) | 1.79% of 1 vCPU | comparable | structurally identical for LLM-bound work |
-| Smallest fitting droplet | $12/mo (2 GB) | **$6/mo (1 GB)** | $72/year savings |
+| Smallest fitting droplet | $18/mo (2 GB) | **$6/mo (1 GB)** | $144/year savings |
 
 The memory number is the headline win. n8n carries the editor, the workflow
 engine, the queue runners, and the UI server in every container — none of
@@ -380,7 +380,7 @@ You: yes
 Assistant: [...] Benchmark complete. Headline:
   - 94% memory reduction (877 MB → 52 MB)
   - 17× smaller image (1.95 GB → 284 MB)
-  - $6/mo savings ($72/year)
+  - $12/mo savings ($144/year)
   See migration-state/benchmarks/report.md for full breakdown with caveats.
 ```
 
@@ -430,7 +430,7 @@ across 4 workflows totaling ~120 nodes.
 | **Webhook ack latency** | 430 ms median | **<100 ms** | async via BackgroundTasks |
 | **End-to-end chat latency** | 430 ms median | ~430 ms | identical (LLM round-trip dominates) |
 | **Lifetime CPU avg (5 weeks)** | 1.79% of 1 vCPU | comparable | structurally similar |
-| **Smallest fitting droplet** | $12/mo (Basic 2 GB) | **$6/mo (Basic 1 GB)** | $72/year savings |
+| **Smallest fitting droplet** | $18/mo (Basic 2 GB) | **$6/mo (Basic 1 GB)** | $144/year savings |
 
 The webhook ack number is interesting beyond raw cost: n8n is
 synchronous — it holds the TCP connection open until the entire workflow

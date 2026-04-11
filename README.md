@@ -18,9 +18,9 @@ the first time.
 ## Why Migrate Off n8n?
 
 n8n is excellent for prototyping. It's a different tool once you're running
-it in production at scale. After migrating a Telegram bot serving **600+
-active users** with multiple scheduled jobs, AI agent integration, and a
-PostgreSQL backend, here's what changed:
+it in production at scale. After migrating a real n8n production workflow
+serving **600+ active users** with multiple scheduled jobs, AI agent
+integration, and a PostgreSQL backend, here's what changed:
 
 ### Real resource savings
 
@@ -416,7 +416,7 @@ expensive.
 
 ## Real-World Results
 
-**Project context (generalized):** A Telegram bot serving **600+ active
+**Project context:** A real n8n production workflow serving **600+ active
 users**, with multiple scheduled jobs (heartbeat every 15 minutes, daily
 feedback, weekly reports), an AI agent integration with tool use, a
 PostgreSQL backend, and a webapp dashboard. 100K+ executions per month
